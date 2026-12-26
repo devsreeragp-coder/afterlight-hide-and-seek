@@ -59,19 +59,38 @@ export default defineConfig(async ({ command }) => {
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
-        config: {
-          ...localBindingConfig,
-          ...(command === "serve"
-            ? {
-                services: [
-                  {
-                    binding: "CONNECTORS",
-                    service: "sites-connector-preview",
-                    entrypoint: "ConnectorPreview",
-                  },
-                ],
-              }
-            : {}),
+        config: (worker) => {
+          const cloudBuild =
+            command === "build" &&
+            process.env.WORKERS_CI === "1";
+
+          if (cloudBuild) {
+            if (process.env.WORKERS_CI_BRANCH !== "main") {
+              throw new Error(
+                "Preview builds require a separate D1 configuration."
+              );
+            }
+
+            // Keep production D1 from wrangler.jsonc.
+            // Preserve optional R2 from hosting.json.
+            if (r2) {
+              worker.r2_buckets = localBindingConfig.r2_buckets;
+            }
+            return;
+          }
+
+          // Preserve original local bindings.
+          Object.assign(worker, localBindingConfig);
+
+          if (command === "serve") {
+            worker.services = [
+              {
+                binding: "CONNECTORS",
+                service: "sites-connector-preview",
+                entrypoint: "ConnectorPreview",
+              },
+            ];
+          }
         },
         ...(command === "serve"
           ? {
