@@ -1,0 +1,1 @@
+ALTER TABLE `rooms` ADD `map` text DEFAULT 'forest' NOT NULL;

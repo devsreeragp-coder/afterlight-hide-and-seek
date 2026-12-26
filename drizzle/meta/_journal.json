@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796565593804,
+      "tag": "0000_illegal_mystique",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796607883078,
+      "tag": "0001_forest_multiplayer",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796958636585,
+      "tag": "0002_ashwick_flats",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797021202707,
+      "tag": "0003_round_decoys",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797039287292,
+      "tag": "0004_field_games",
+      "breakpoints": true
+    }
+  ]
+}
