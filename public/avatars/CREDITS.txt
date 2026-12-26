@@ -1,0 +1,13 @@
+Afterlight hiker — character asset notes
+
+The hiking outfit, limbs, boots, pack, hair, facial detailing, colors, and gait rig were authored for Afterlight. The facial surface topology is adapted from Google's MediaPipe canonical face model under the Apache License, Version 2.0. Upstream geometry was rescaled, reoriented, rounded, and integrated into the animated head.
+
+Source: https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+Source blob: 0e666d1c4e75949d1639c2bcf347a38da4834164
+License: licenses/MediaPipe-Apache-2.0.txt
+
+Version 21 adds an original fictional adult hiker. The face and hiking
+outfit surface references were generated for Afterlight with OpenAI
+image generation. The game fits their textures to the articulated mesh.
+
+Version 22 adds two original adult face references generated for Afterlight and mapped to the same articulated rig.

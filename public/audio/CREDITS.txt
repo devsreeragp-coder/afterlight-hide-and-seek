@@ -1,0 +1,19 @@
+Afterlight forest sound design
+
+These are original, procedurally synthesized sounds made for this game. No field recordings, commercial sound libraries, copyrighted samples or third-party recordings were used. Rebuild them with scripts/forest-sound.py.
+
+The soil recordings combine a two-stage footfall with independent leaf and grit sounds. The timber recordings model board resonances and a boot sole settling on the wood. The door recordings combine a metal latch, irregular hinge friction and timber contact. The day loop layers wind in foliage and irregular small-bird phrases. The night loop combines wind, spaced insect choruses and distant owl calls.
+
+Format
+Ogg Vorbis at 44,100 Hz. The footsteps, landing and doors are mono for spatial playback. The day and night beds are stereo and loop gaplessly when decoded into an AudioBuffer and played with loop enabled.
+
+Suggested Web Audio gains before the master volume
+Day and night ambience    0.35 to 0.5
+Local walking             0.72
+Running                   0.85
+Crouching                 0.32
+Landing                   0.78
+Doors                     0.78
+Distant player sounds     Apply additional distance attenuation
+
+Alternate footstep variants and vary playback rate between 0.94 and 1.06 for a less repetitive gait. Fade between the ambient beds over about one second. Lower the ambience a little while nearby players speak.
