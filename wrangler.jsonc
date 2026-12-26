@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  "name": "afterlight-hide-and-seek",
+
+  "main": "./worker/index.ts",
+
+  "compatibility_date": "2026-05-15",
+
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+
+  "workers_dev": true,
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+
+      "database_name": "afterlight-db",
+
+      "database_id": "4fa8112a-9850-4e0b-8d41-0e89061851e9",
+
+      "migrations_dir": "./drizzle"
+    }
+  ]
+}
